@@ -1,0 +1,637 @@
+/* =========================================================
+   ၁။ ဖောင့် (Font) နှင့် အခြေခံ သတ်မှတ်ချက်များ
+   ========================================================= */
+
+@font-face {
+    font-family: 'Win';
+    src: url('Win.TTF') format('truetype');
+    font-weight: normal; 
+    font-style: normal;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   ၂။ စာမျက်နှာ နောက်ခံ (Body & Background)
+   ========================================================= */
+
+body {
+    font-family: 'Win', 'Pyidaungsu', sans-serif;
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(253, 248, 238, 0.96), rgba(253, 248, 238, 0) 55%),
+        radial-gradient(circle at 82% 20%, rgba(216, 228, 218, 0.90), rgba(216, 228, 218, 0) 55%),
+        radial-gradient(circle at 50% 85%, rgba(242, 222, 224, 0.85), rgba(242, 222, 224, 0) 60%),
+        linear-gradient(145deg, #f9f4ea 0%, #e4ece5 45%, #f5e6e8 80%, #efe6d5 100%);
+    background-attachment: fixed;
+    background-size: cover; 
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('image/birds_blur.png'); 
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(252, 249, 242, 0.48); 
+    filter: blur(3px) opacity(0.60);
+    z-index: -1; 
+}
+
+/* =========================================================
+   ၃။ နောက်ခံသီချင်း ခလုတ်နှင့် အသိပေးစာ (BGM Controls)
+   ========================================================= */
+
+.bgm-prompt {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 10000;
+    background: rgba(38, 51, 41, 0.86);
+    color: #fdf8ee;
+    border: 1px solid rgba(201, 162, 78, 0.65);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1.2;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 25px rgba(38, 51, 41, 0.25);
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.bgm-prompt.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+    pointer-events: none;
+}
+
+.bgm-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 10001;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(201, 162, 78, 0.80);
+    background: linear-gradient(135deg, rgba(253, 248, 238, 0.88), rgba(224, 235, 226, 0.88));
+    color: #8c6218;
+    font-size: 18px;
+    line-height: 42px;
+    text-align: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(45, 58, 48, 0.20);
+}
+
+.bgm-toggle:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   ၄။ အပေါ်မှ ကျဆင်းလာသော အသည်းပုံ Animation (Falling Hearts)
+   ========================================================= */
+
+.heart {
+    position: fixed;
+    top: -10vh;
+    font-size: 20px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* =========================================================
+   ၅။ ဖိတ်စာကတ် အဓိက ကိုယ်ထည် (Main Card Container)
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    min-width: 0; /* Flexbox အတွင်း ဘောင်ကျော်မထွက်စေရန် အရေးကြီးဆုံးအချက် */
+    overflow-wrap: break-word;
+    background: linear-gradient(
+        165deg,
+        rgba(253, 250, 243, 0.86) 0%,
+        rgba(241, 246, 242, 0.80) 55%,
+        rgba(250, 241, 242, 0.84) 100%
+    );
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1.5px solid rgba(201, 162, 78, 0.65);
+    box-shadow:
+        0 18px 45px rgba(44, 58, 47, 0.18),
+        0 0 24px rgba(201, 162, 78, 0.18),
+        0 2px 0 rgba(255, 255, 255, 0.85) inset;
+    text-align: center;
+    color: #263329;
+    min-height: 100vh;
+    position: relative;
+    z-index: 0;
+    margin: 20px auto; 
+    padding-bottom: 20px;
+    -webkit-touch-callout: none; 
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 28px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        conic-gradient(from 180deg at 16px 16px,
+            rgba(253, 248, 238, 0.0),
+            rgba(253, 248, 238, 0.0) 40%,
+            rgba(226, 196, 126, 0.95) 52%,
+            rgba(168, 124, 42, 0.95) 70%,
+            rgba(253, 248, 238, 0.0) 100%) top left / 56px 56px no-repeat,
+        conic-gradient(from 270deg at calc(100% - 16px) 16px,
+            rgba(253, 248, 238, 0.0),
+            rgba(253, 248, 238, 0.0) 40%,
+            rgba(226, 196, 126, 0.95) 52%,
+            rgba(168, 124, 42, 0.95) 70%,
+            rgba(253, 248, 238, 0.0) 100%) top right / 56px 56px no-repeat,
+        conic-gradient(from 90deg at 16px calc(100% - 16px),
+            rgba(253, 248, 238, 0.0),
+            rgba(253, 248, 238, 0.0) 40%,
+            rgba(226, 196, 126, 0.95) 52%,
+            rgba(168, 124, 42, 0.95) 70%,
+            rgba(253, 248, 238, 0.0) 100%) bottom left / 56px 56px no-repeat,
+        conic-gradient(from 0deg at calc(100% - 16px) calc(100% - 16px),
+            rgba(253, 248, 238, 0.0),
+            rgba(253, 248, 238, 0.0) 40%,
+            rgba(226, 196, 126, 0.95) 52%,
+            rgba(168, 124, 42, 0.95) 70%,
+            rgba(253, 248, 238, 0.0) 100%) bottom right / 56px 56px no-repeat,
+        linear-gradient(135deg,
+            rgba(226, 196, 126, 0.85),
+            rgba(204, 220, 207, 0.80),
+            rgba(235, 205, 208, 0.78),
+            rgba(184, 142, 58, 0.85));
+    filter: drop-shadow(0 10px 28px rgba(65, 58, 40, 0.20));
+    opacity: 0.95;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: -1;
+    border: 1px solid rgba(201, 162, 78, 0.45);
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.70),
+        0 14px 30px rgba(70, 90, 75, 0.08) inset;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(214, 230, 217, 0.55), rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 88% 22%, rgba(244, 224, 226, 0.50), rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 50% 85%, rgba(245, 233, 205, 0.45), rgba(255, 255, 255, 0) 50%),
+        repeating-linear-gradient(45deg,
+            rgba(201, 162, 78, 0.04) 0px,
+            rgba(201, 162, 78, 0.04) 6px,
+            rgba(255, 255, 255, 0.03) 6px,
+            rgba(255, 255, 255, 0.03) 12px);
+    opacity: 0.88;
+}
+
+/* =========================================================
+   ၆။ ခေါင်းစီးပိုင်း (Header Photo, Names & Icons)
+   ========================================================= */
+
+.header-img { 
+    width: 100%; 
+    max-width: 100%;
+    height: auto; 
+    display: block; 
+    border-radius: 18px 18px 0 0;
+}
+
+.header-title { 
+    padding: 25px 20px; 
+}
+
+/* သတို့သားနှင့် သတို့သမီး အမည် (ရွှေရောင်စာလုံး + အဖြူရောင် Stroke အနားကွပ်) */
+.header-title h1.fancy-name {
+    font-size: 60px;
+    font-family: 'Win', 'Pyidaungsu', sans-serif;
+    font-weight: 500;
+    color: #da931ae7;
+    margin: 8px 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    /* စာလုံးပတ်လည် အဖြူရောင် Stroke အနားကွပ်နှင့် အရိပ် */
+    text-shadow:
+        -2px -2px 0 #ffffff,
+         0px -2px 0 #ffffff,
+         2px -2px 0 #ffffff,
+        -2px  0px 0 #ffffff,
+         2px  0px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         0px  2px 0 #ffffff,
+         2px  2px 0 #ffffff,
+        -1px -2px 0 #ffffff,
+         1px -2px 0 #ffffff,
+        -1px  2px 0 #ffffff,
+         1px  2px 0 #ffffff,
+         0 4px 12px rgba(65, 48, 15, 0.30);
+}
+
+.heart-icon {
+    width: clamp(86px, 16vw, 112px);
+    height: clamp(86px, 16vw, 112px);
+    margin: 8px auto; 
+    background-image: url('image/heart_icon.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+    filter:
+        drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.98))
+        drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.98))
+        drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.98))
+        drop-shadow(0 10px 18px rgba(55, 70, 58, 0.22))
+        drop-shadow(0 0 14px rgba(226, 196, 126, 0.75));
+}
+
+/* ငှက်ပုံနှင့် ခေါင်းစဉ်တစ်ခုလုံးကို အုပ်ထားသော Gradient Banner */
+.title-with-icons {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    padding: 8px 14px;
+    gap: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+        135deg,
+        rgba(233, 243, 178, 0.92) 0%,
+        rgba(154, 213, 247, 0.88) 50%,
+        rgba(215, 181, 255, 0.88) 100%
+    );
+    border: 1.5px solid rgba(226, 196, 126, 0.90);
+    box-shadow: 0 8px 20px rgba(45, 65, 50, 0.24);
+}
+
+/* Banner ပေါ်တွင် စာလုံးထင်ရှားစေရန် အဖြူရွှေရောင် ပြောင်းထားခြင်း */
+.invite-title {
+    font-size: clamp(17px, 4.5vw, 28px);
+    font-family: 'Pyidaungsu', 'Padauk', sans-serif;
+    font-weight: 800;
+    color: #fdf8ee;
+    text-shadow: 0 2px 8px rgba(25, 38, 28, 0.55);
+    margin: 0;
+    text-align: center;
+    min-width: 0;
+}
+
+.header-sub-title {
+    font-size: 50px; 
+    font-weight: 700;
+    color: #354a3b; 
+    margin: 0 10px; 
+    white-space: nowrap; 
+}
+
+/* ငှက်ပုံ Icon နှင့် အောက်ခံ Gradient စတိုင် */
+.bird-icon {
+    width: clamp(70px, 9vw, 86px);
+    height: clamp(70px, 9vw, 86px);
+    /* အပေါ်လွှာတွင် ငှက်ပုံ၊ အောက်လွှာတွင် သံလွင်စိမ်းရင့်နှင့် ရွှေရောင် Gradient အဝိုင်း */
+    background-image: 
+        url('image/birds_blur.png');
+    background-size: cover, 100% 100%; 
+    background-position: center, center;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+    opacity: 1;
+    filter:
+        drop-shadow(0 3px 6px rgba(25, 38, 28, 0.45))
+        drop-shadow(0 0 8px rgba(226, 196, 126, 0.55));
+}
+
+.left-bird { 
+    transform: scaleX(-1); 
+}
+
+/* =========================================================
+   ၇။ ဖိတ်စာစာသားနှင့် မိဘအမည်များ (Content & Host Intro)
+   ========================================================= */
+
+.content { 
+    padding: 20px 25px; 
+    line-height: 1.8; 
+    font-size: 16px; 
+    text-align: center; 
+}
+
+.host-intro {
+    text-align: center;
+    margin: 6px 0 18px 0;
+    padding: 16px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(201, 162, 78, 0.55);
+    background: linear-gradient(
+        135deg,
+        rgba(253, 248, 238, 0.85) 0%,
+        rgba(232, 240, 233, 0.80) 55%,
+        rgba(249, 235, 237, 0.82) 100%
+    );
+    box-shadow:
+        0 10px 25px rgba(55, 72, 58, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.80) inset;
+    font-size: clamp(14px, 3.6vw, 16px);
+}
+
+.host-intro p {
+    margin: 6px 0;
+    font-size: inherit;
+    line-height: 1.75;
+    color: #263329;
+}
+
+.host-intro .name-line {
+    font-size: 22px;
+    font-weight: 850;
+    color: #8c6218;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+    margin-top: 10px;
+}
+
+.host-intro .and-line {
+    font-size: 18px;
+    font-weight: 850;
+    color: #46634d;
+    margin: 10px 0;
+}
+
+.host-intro .quote {
+    font-weight: 800;
+    color: #8c6218;
+}
+
+.host-intro .latin {
+    font-family: 'Padauk', 'Pyidaungsu', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.wishes { 
+    font-size: 20px; 
+    font-weight: 600; 
+    color: #2c3b30; 
+    margin: 5px 0; 
+}
+
+.invitation-highlight {
+    color: #1659be;
+    font-size: 30px; 
+    margin: 20px 0 30px 0;
+    font-weight: 700; 
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.96),
+        0 2px 12px rgba(201, 162, 78, 0.30);
+}
+
+.info-box {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(236, 243, 237, 0.80));
+    border: 1px solid rgba(201, 162, 78, 0.50);
+    box-shadow: 0 8px 20px rgba(55, 72, 58, 0.10);
+    padding: 16px; 
+    border-radius: 12px; 
+    font-family: 'Pyidaungsu', sans-serif;
+    color: #263329;
+    text-align: left; 
+    margin-top: 20px;
+}
+
+hr {
+    width: calc(100% - 40px); 
+    max-width: 400px; 
+    border: none;
+    height: 1.5px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(201, 162, 78, 0.85),
+        rgba(104, 138, 112, 0.70),
+        rgba(201, 162, 78, 0.85),
+        transparent
+    );
+    margin: 30px auto;
+}
+
+/* =========================================================
+   ၈။ ဓာတ်ပုံပြခန်းနှင့် မြေပုံ (Gallery & Map)
+   ========================================================= */
+
+.gallery-title {
+    font-family: 'Win', 'Pyidaungsu', sans-serif;
+    font-weight: 700; 
+    color: #3b5241;
+    margin: 20px 0 15px 0;
+    padding: 0 12px;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.96),
+        0 2px 10px rgba(201, 162, 78, 0.30);
+}
+
+.swiper-container { 
+    width: 100%; 
+    max-width: 100%; 
+    min-width: 0;
+    position: relative;
+    border-radius: 14px; 
+    margin: 40px auto; 
+    overflow: hidden; 
+    border: 1.5px solid rgba(201, 162, 78, 0.48);
+    box-shadow: 0 10px 25px rgba(55, 72, 58, 0.14);
+}
+
+.swiper-slide { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.swiper-img {
+    width: 100%;
+    max-width: 100%; 
+    height: auto; 
+    max-height: 550px; 
+    object-fit: contain;
+    display: block; 
+    border-radius: 12px;
+    pointer-events: none; 
+}
+
+.map-container { 
+    padding: 0 20px 20px 20px; 
+    width: 100%;
+}
+
+.map-container iframe { 
+    width: 100% !important; 
+    max-width: 100% !important;
+    height: 300px; 
+    display: block;
+    border-radius: 12px; 
+    border: 1.5px solid rgba(201, 162, 78, 0.55);
+}
+
+.map-link {
+    display: inline-block; 
+    background: linear-gradient(135deg, #4b6953 0%, #38523f 55%, #2a3f30 100%);
+    color: #fdf8ee; 
+    border: 1.5px solid rgba(226, 196, 126, 0.85);
+    padding: 11px 26px; 
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 16px; 
+    margin: 15px 0 30px 0;
+    box-shadow: 0 8px 20px rgba(45, 65, 50, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(45, 65, 50, 0.35);
+}
+
+/* =========================================================
+   ၉။ ဖုန်းမျက်နှာပြင်အတွက် Screen အပြည့် အလိုအလျောက် ညှိနှိုင်းခြင်း
+   ========================================================= */
+
+@media (max-width: 620px) {
+    body {
+        display: block; /* Flex အစား Block သုံးခြင်းဖြင့် ဘေးဘောင်ကျော်မှု လုံးဝကင်းစေရန် */
+        padding: 10px;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        zoom: 1;
+        transform: none;
+        margin: 0 auto;
+        border-radius: 16px;
+    }
+
+    .container::before {
+        inset: -5px;
+        border-radius: 20px;
+    }
+
+    .header-img {
+        border-radius: 14px 14px 0 0;
+    }
+
+    .header-title {
+        padding: 18px 12px;
+    }
+
+    .header-title h1.fancy-name {
+        font-size: clamp(28px, 8.8vw, 48px);
+    }
+
+    .title-with-icons {
+        gap: 6px;
+    }
+
+    .bird-icon {
+        width: clamp(44px, 12vw, 64px);
+        height: clamp(44px, 12vw, 64px);
+    }
+
+    .invite-title {
+        font-size: clamp(16px, 4.4vw, 24px);
+    }
+
+    .content {
+        padding: 16px 12px;
+        font-size: 15px;
+    }
+
+    .host-intro {
+        padding: 14px 10px;
+    }
+
+    .host-intro .name-line {
+        font-size: clamp(18px, 5vw, 21px);
+    }
+
+    .wishes {
+        font-size: clamp(16px, 4.4vw, 19px);
+    }
+
+    .invitation-highlight {
+        font-size: clamp(20px, 5.5vw, 26px);
+        margin: 16px 0 22px 0;
+    }
+
+    .swiper-container {
+        margin: 24px auto;
+    }
+
+    .swiper-img {
+        max-height: 420px;
+    }
+
+    .map-container {
+        padding: 0 12px 16px 12px;
+    }
+
+    .map-container iframe {
+        height: 240px;
+    }
+}
+
+/* =========================================================
+   ၁၀။ Scroll ဆွဲလျှင် တဖြည်းဖြည်း ပေါ်လာသည့် Animation
+   ========================================================= */
+
+.scroll-fade { 
+    opacity: 0; 
+    transform: translateY(20px); 
+    transition: 0.8s ease-out; 
+}
+
+.scroll-fade.visible { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
